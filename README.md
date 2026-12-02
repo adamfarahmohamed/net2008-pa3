@@ -1,16 +1,15 @@
 # NET2008 PA3
-
 A Docker, Terraform and Ansible pipeline that processes access logs and publishes a web report.
 
 ## Requirements
-- Docker Desktop
+- Docker Desktop with WSL 2
 - Ubuntu WSL 2
 - Terraform
 - Python 3
 - Ansible
 
 ## Run
-./run.sh
-
+Run `./run.sh` from the project root.
 ## Destroy
-./run.sh destroy
+Run `./run.sh destroy` to remove the infrastructure.
+
