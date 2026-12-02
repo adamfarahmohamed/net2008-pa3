@@ -1,0 +1,32 @@
+
+PLAY [Bootstrap the report container] ******************************************
+
+TASK [Install Python] **********************************************************
+ok: [pa3-report]
+
+PLAY [Configure the report web server] *****************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [pa3-report]
+
+TASK [Install Nginx] ***********************************************************
+ok: [pa3-report]
+
+TASK [Read the summary JSON] ***************************************************
+ok: [pa3-report]
+
+TASK [Extract total requests] **************************************************
+ok: [pa3-report]
+
+TASK [Install Nginx site configuration] ****************************************
+ok: [pa3-report]
+
+TASK [Install website homepage] ************************************************
+ok: [pa3-report]
+
+TASK [Ensure Nginx is running] *************************************************
+ok: [pa3-report]
+
+PLAY RECAP *********************************************************************
+pa3-report                 : ok=8    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

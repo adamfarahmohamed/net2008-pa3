@@ -1,0 +1,53 @@
+---
+- name: Bootstrap the report container
+  hosts: report
+  gather_facts: false
+  tasks:
+    - name: Install Python
+      raw: apt-get update && apt-get install -y python3
+      args:
+        creates: /usr/bin/python3
+      changed_when: false
+
+- name: Configure the report web server
+  hosts: report
+  become: false
+  tasks:
+    - name: Install Nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: true
+
+    - name: Read the summary JSON
+      slurp:
+        src: /out/summary.json
+      register: summary_file
+
+    - name: Extract total requests
+      set_fact:
+        total_requests: "{{ (summary_file.content | b64decode | from_json).total_requests }}"
+
+    - name: Install Nginx site configuration
+      template:
+        src: templates/site.conf.j2
+        dest: /etc/nginx/sites-enabled/default
+      notify: Reload Nginx
+
+    - name: Install website homepage
+      template:
+        src: templates/index.html.j2
+        dest: /var/www/html/index.html
+      notify: Reload Nginx
+
+    - name: Ensure Nginx is running
+      service:
+        name: nginx
+        state: started
+        enabled: true
+
+  handlers:
+    - name: Reload Nginx
+      service:
+        name: nginx
+        state: reloaded
