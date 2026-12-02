@@ -42,6 +42,11 @@ python3 tools/check_report.py "$REPORT_URL" | tee evidence/check_report.txt
 echo "Saving generated summaries..."
 docker run --rm \
     -v pa3-out:/out \
+    alpine:latest \
+    sh -c 'test -s /out/summary.json && test -s /out/summary.xml'
+
+docker run --rm \
+    -v pa3-out:/out \
     -v "$ROOT_DIR/evidence:/evidence" \
     alpine:latest \
     sh -c 'cp /out/summary.json /evidence/summary.json && cp /out/summary.xml /evidence/summary.xml'
