@@ -15,7 +15,9 @@ docker build -t net2008-pa3:1.0 app/
 
 echo "Creating infrastructure..."
 cd infra
+terraform fmt -check
 terraform init
+terraform validate
 terraform apply -auto-approve | tee ../evidence/terraform_apply.txt
 cd "$ROOT_DIR"
 
