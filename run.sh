@@ -30,6 +30,10 @@ ansible-playbook -i ansible/inventory.ini ansible/site.yml
 
 echo "Running Ansible a second time..."
 ansible-playbook -i ansible/inventory.ini ansible/site.yml | tee evidence/ansible_run2.txt
+if ! grep -q 'changed=0' evidence/ansible_run2.txt; then
+    echo "ERROR: Second Ansible run was not idempotent!"
+    exit 1
+fi
 
 echo "Checking the website..."
 REPORT_URL="$(cd infra && terraform output -raw report_url)"
